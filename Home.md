@@ -1,5 +1,7 @@
 # spike-viz wiki
 
+[![DeepWiki](https://deepwiki.com/badge.svg)](https://app.devin.ai/org/your-organization-d33af45a/wiki/rmems/spike-viz?branch=main)
+
 PyTorch + CUDA toolkit for visualizing spiking neural network encodings and
 activity. [axon-encoder](https://github.com/Limen-Neural/axon-encoder) owns
 encoding **truth**; spike-viz only **paints** (load spike exports → rasters /
