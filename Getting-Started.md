@@ -8,49 +8,58 @@ source .venv/bin/activate
 pip install -e ".[dev]"
 ```
 
-**CUDA is optional.** spike-viz must import and run loaders on CPU without a
-GPU; GPU paths (bloom, dense acceleration) are additive — never required for
-install. Install a CPU-only or CUDA build of PyTorch for your machine.
+**CUDA is optional.** spike-viz imports and runs every loader and renderer on
+CPU. `bloom_raster(device="cuda")` falls back to CPU with a warning when no GPU
+is available. Install a CPU-only or CUDA build of PyTorch for your machine.
 
 Verify:
 
 ```bash
-python -c "import spike_viz; print(spike_viz.__version__)"
+python -c "import spike_viz; print(spike_viz.__version__)"   # 0.1.0a0
 pytest -q
 ```
 
-## Load your first export
+## Fixture → raster PNG
+
+From the repository root (mirrors the README quickstart):
 
 ```python
-from spike_viz import load_axon_export
-
-case = load_axon_export("fixtures/axon-encoder/rate/tiny_synthetic")
-print(case.meta["encoder"], len(case.events))
-```
-
-`load_axon_export` reads an axon-encoder export directory (sparse spike events
-in `.npz` / `.npy` plus `meta.json`) into an `AxonExportCase`. The bundled
-`fixtures/axon-encoder/rate/tiny_synthetic` case is a small deterministic
-synthetic smoke-test fixture — not real axon-encoder output.
-
-## Render a raster
-
-```python
+from pathlib import Path
 from spike_viz import load_axon_export, render_raster
 
 case = load_axon_export("fixtures/axon-encoder/rate/tiny_synthetic")
-img = render_raster(case.events, n_steps=8, n_neurons=4, out_path="raster.png", scale=8)
+print(case.meta["encoder"], len(case.events))
+
+Path("out").mkdir(exist_ok=True)
+render_raster(
+    case.events,
+    n_steps=case.meta["n_steps"],
+    n_neurons=case.meta["n_neurons"],
+    scale=16,                 # the tiny fixture is 8 x 4 pixels
+    out_path="out/raster.png",
+)
 ```
 
-`render_raster` draws a dark-theme grayscale raster (time horizontal, neurons
-vertical) and returns a PIL image; `out_path` saves a PNG. `n_steps` /
-`n_neurons` are required when passing sparse `SpikeEvents`; the brightest bin
-maps to full white. Other loaders: `load_sparse`, `load_dense`,
-`sparse_to_dense` (see `spike_viz.io`).
+`tiny_synthetic` is a small, schema-valid **synthetic** fixture (`synthetic`
+is true in its meta). The `shared_sine_v1` cases are real axon-encoder exports;
+see [Export-Contract-and-Fixtures](Export-Contract-and-Fixtures).
+
+## Neon bloom
+
+```python
+from spike_viz import bloom_raster
+rgb = bloom_raster(case.events, n_steps=case.meta["n_steps"],
+                   n_neurons=case.meta["n_neurons"], sigma=2.0,
+                   colormap="inferno", device="cpu", out_path="out/bloom.png")
+```
+
+Returns a `uint8` RGB array of shape `(N, T, 3)`.
 
 ## Next steps
 
-- Export format details: `docs/schema.md` and `docs/axon-encoder-export.md`
-  in the repo.
-- Roadmap and milestones: [GitHub
-  issues](https://github.com/rmems/spike-viz/issues).
+- [API-Reference](API-Reference) for every parameter.
+- [Figures](Figures) for the captioned, provenance-pinned stills.
+
+---
+
+*Refreshed 2026-10-14 by Wiki Keeper (Grok Bot) from code at `main` @ [`847d833`](https://github.com/rmems/spike-viz/commit/847d8337784cca66ec2fa6fe9f17fdc3880a42aa) (package `0.1.0a0`).*
