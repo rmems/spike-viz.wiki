@@ -15,6 +15,7 @@ stimulus.
 | `bloom.py` | `bloom_raster`: Gaussian bloom + tone-map + colormap, CPU or CUDA via PyTorch |
 | `caption.py` | `provenance_caption`: deterministic one-line caption (+ optional sidecar) |
 | `hero.py` | `render_rate_poisson_hero`: Rate vs Poisson composite still |
+| `gallery.py` | `render_encoder_gallery`: seven axon-encoder strategies stacked on one shared stimulus-sample axis |
 | `gain_triptych.py`, `gain_captions.py` | `render_gain_triptych`: silence / normal / elevated gain panels |
 | `direction_ring.py` | `render_direction_ring`: preferred-direction still from explicit export geometry |
 
@@ -33,10 +34,12 @@ flowchart LR
     S2D --> RR["render_raster()<br/>grayscale PIL image"]
     S2D --> BR["bloom_raster()<br/>uint8 RGB (N, T, 3)"]
     AEC --> HERO["render_rate_poisson_hero()"]
+    AEC --> GAL["render_encoder_gallery()"]
     AEC --> TRI["render_gain_triptych()"]
     AEC --> RING["render_direction_ring()"]
     AEC -. meta_path .-> CAP["provenance_caption()"]
     HERO --> PNG[["PNG + embedded text metadata"]]
+    GAL --> PNG
     TRI --> PNG
     RING --> PNG
     RR --> PNG2[["PNG (pixels only)"]]
@@ -55,15 +58,16 @@ flowchart LR
   disappears into the background.
 - **Negative amplitude is not drawn as a second polarity:** `render_raster`
   peak-normalizes and clips to `[0, 1]`, so negative bins render black;
-  `bloom_raster` raises `ValueError("grid must be non-negative")`. The
-  composite figures (hero, triptych, ring) paint **event presence**, so they are
-  unaffected by sign.
+  `bloom_raster` raises `ValueError("grid must be non-negative")`. The hero,
+  triptych and ring paint **event presence**, so they are unaffected by sign. The
+  encoder gallery also paints presence, but colours a bin magenta when every event
+  in it has negative amplitude (`gallery.py` `_raster_pixels`).
 - **Provenance:** `render_raster` / `bloom_raster` save pixels only. The hero,
-  triptych and ring draw visible captions and also embed them as PNG text
-  (`Description` for hero/triptych, `provenance` for the ring).
+  gallery, triptych and ring draw visible captions and also embed them as PNG text
+  (`Description` for hero/gallery/triptych, `provenance` for the ring).
 - **CPU always works.** Only `bloom_raster` has a CUDA path; requesting CUDA on a
   machine without a GPU warns and uses CPU.
 
 ---
 
-*Refreshed 2026-10-14 by Wiki Keeper (Grok Bot) from code at `main` @ [`847d833`](https://github.com/rmems/spike-viz/commit/847d8337784cca66ec2fa6fe9f17fdc3880a42aa) (package `0.1.0a0`).*
+*Refreshed 2026-10-19 by Wiki Keeper (Grok Bot) from code at `main` @ [`7a99053`](https://github.com/rmems/spike-viz/commit/7a990535d5a46a29a690c4350af09e2e674d2dd9) (package `0.1.0a0`).*

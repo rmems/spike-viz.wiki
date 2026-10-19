@@ -61,6 +61,12 @@ via symlink/hard link) raises `SpikeIOError`.
 ### `render_rate_poisson_hero(rate_case_dir, poisson_case_dir, *, rate_mode, out_path=None) -> PIL.Image`
 See [Figures](Figures#rate-vs-poisson-hero). `rate_mode` is `"streaming"` or `"batch"` and is required.
 
+### `render_encoder_gallery(case_dirs, *, rate_mode, out_path=None) -> PIL.Image` (`gallery.py`)
+See [Figures](Figures#seven-encoder-gallery). `case_dirs` must map exactly the seven
+keys `rate`, `poisson`, `latency`, `population`, `temporal`, `predictive`, `phase`
+to a case directory or `None` (an explicit "pending" slot); missing or extra keys raise
+`ValueError`. `rate_mode` is `"streaming"` or `"batch"` and is required.
+
 ### `render_gain_triptych(silence, normal, elevated, out_path=None, scale=2) -> PIL.Image`
 See [Figures](Figures#rate-gain-triptych). Takes three `AxonExportCase` objects.
 
@@ -69,4 +75,4 @@ See [Figures](Figures#preferred-direction-ring).
 
 ---
 
-*Refreshed 2026-10-14 by Wiki Keeper (Grok Bot) from code at `main` @ [`847d833`](https://github.com/rmems/spike-viz/commit/847d8337784cca66ec2fa6fe9f17fdc3880a42aa) (package `0.1.0a0`).*
+*Refreshed 2026-10-19 by Wiki Keeper (Grok Bot) from code at `main` @ [`7a99053`](https://github.com/rmems/spike-viz/commit/7a990535d5a46a29a690c4350af09e2e674d2dd9) (package `0.1.0a0`).*

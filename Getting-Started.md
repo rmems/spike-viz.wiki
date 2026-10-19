@@ -62,4 +62,4 @@ Returns a `uint8` RGB array of shape `(N, T, 3)`.
 
 ---
 
-*Refreshed 2026-10-14 by Wiki Keeper (Grok Bot) from code at `main` @ [`847d833`](https://github.com/rmems/spike-viz/commit/847d8337784cca66ec2fa6fe9f17fdc3880a42aa) (package `0.1.0a0`).*
+*Refreshed 2026-10-19 by Wiki Keeper (Grok Bot) from code at `main` @ [`7a99053`](https://github.com/rmems/spike-viz/commit/7a990535d5a46a29a690c4350af09e2e674d2dd9) (package `0.1.0a0`).*

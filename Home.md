@@ -26,7 +26,7 @@ re-encodes stimuli and never invents spikes when a load fails.
 | [Architecture](Architecture) | Modules and the load → paint flow |
 | [API-Reference](API-Reference) | Every public function and class in `spike_viz` |
 | [Export-Contract-and-Fixtures](Export-Contract-and-Fixtures) | axon-encoder export layout, `meta.json`, checked-in fixtures |
-| [Figures](Figures) | Rate vs Poisson hero, gain triptych, direction ring, captions |
+| [Figures](Figures) | Rate vs Poisson hero, seven-encoder gallery, gain triptych, direction ring, captions |
 | [Testing-and-CI](Testing-and-CI) | pytest suite, CUDA skip, GitHub Actions |
 
 ## Public API at a glance
@@ -39,6 +39,7 @@ from spike_viz import (
     render_raster, bloom_raster,               # paint a grid
     provenance_caption,                        # caption text from meta.json
     render_rate_poisson_hero,                  # composite figures
+    render_encoder_gallery,
     render_gain_triptych,
     render_direction_ring,
 )
@@ -57,4 +58,4 @@ video export, PyPI release automation, porting CUDA.jl kernels.
 
 ---
 
-*Refreshed 2026-10-14 by Wiki Keeper (Grok Bot) from code at `main` @ [`847d833`](https://github.com/rmems/spike-viz/commit/847d8337784cca66ec2fa6fe9f17fdc3880a42aa) (package `0.1.0a0`).*
+*Refreshed 2026-10-19 by Wiki Keeper (Grok Bot) from code at `main` @ [`7a99053`](https://github.com/rmems/spike-viz/commit/7a990535d5a46a29a690c4350af09e2e674d2dd9) (package `0.1.0a0`).*

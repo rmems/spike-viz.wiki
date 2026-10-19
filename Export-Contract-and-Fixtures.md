@@ -50,7 +50,7 @@ physical timebase owned by the encoder.
    regenerate the three rate gain cases.
 5. `scripts/make_tiny_synthetic_fixture.py` builds the synthetic smoke case.
 
-## Checked-in fixtures (at `847d833`)
+## Checked-in fixtures (at `7a99053`)
 
 | Case | Events | `amp` values | Notes |
 |------|-------:|---------------|-------|
@@ -71,8 +71,9 @@ physical timebase owned by the encoder.
 > `bloom.py`: "polarity=False as amp=0.0"). Practical effect today:
 > `render_raster` draws the predictive fixture's negative events as black and
 > `bloom_raster` refuses it with `ValueError`. Use the composite figures, which
-> paint event presence, or pre-process amplitudes yourself.
+> paint event presence (the encoder gallery also marks all-negative bins magenta),
+> or pre-process amplitudes yourself.
 
 ---
 
-*Refreshed 2026-10-14 by Wiki Keeper (Grok Bot) from code at `main` @ [`847d833`](https://github.com/rmems/spike-viz/commit/847d8337784cca66ec2fa6fe9f17fdc3880a42aa) (package `0.1.0a0`).*
+*Refreshed 2026-10-19 by Wiki Keeper (Grok Bot) from code at `main` @ [`7a99053`](https://github.com/rmems/spike-viz/commit/7a990535d5a46a29a690c4350af09e2e674d2dd9) (package `0.1.0a0`).*

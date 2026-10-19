@@ -11,7 +11,7 @@ pytest -q -rs      # what CI runs (shows skip reasons)
 `torch.cuda.is_available()` is false (or torch fails to import). The `cuda`
 marker is declared in `pyproject.toml`.
 
-## Suite (test functions per file at `847d833`)
+## Suite (test functions per file at `7a99053`)
 
 | File | Tests | Covers |
 |------|------:|--------|
@@ -24,6 +24,7 @@ marker is declared in `pyproject.toml`.
 | `test_caption.py` | 13 | `provenance_caption` and sidecars |
 | `test_hero.py` | 21 | Rate vs Poisson hero + triptych |
 | `test_direction_ring.py` | 13 | `render_direction_ring` |
+| `test_gallery.py` | 10 | `render_encoder_gallery` (some parametrized) |
 
 ## GitHub Actions (`.github/workflows/ci.yml`)
 
@@ -36,9 +37,9 @@ Matrix: Python **3.10** and **3.12**, CPU-only torch. Steps:
 
 ## Repo hygiene
 
-- `AGENTS.md` (agent rules) and `REVIEW.md` (local gate before merge).
+- `AGENTS.md` (agent rules), `CLAUDE.md` (agent command table and architecture map, added in [#52](https://github.com/rmems/spike-viz/pull/52)) and `REVIEW.md` (local gate before merge).
 - `.coderabbit.yaml` review config and `.qlty/` config are checked in.
 
 ---
 
-*Refreshed 2026-10-14 by Wiki Keeper (Grok Bot) from code at `main` @ [`847d833`](https://github.com/rmems/spike-viz/commit/847d8337784cca66ec2fa6fe9f17fdc3880a42aa) (package `0.1.0a0`).*
+*Refreshed 2026-10-19 by Wiki Keeper (Grok Bot) from code at `main` @ [`7a99053`](https://github.com/rmems/spike-viz/commit/7a990535d5a46a29a690c4350af09e2e674d2dd9) (package `0.1.0a0`).*
