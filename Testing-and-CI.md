@@ -11,7 +11,7 @@ pytest -q -rs      # what CI runs (shows skip reasons)
 `torch.cuda.is_available()` is false (or torch fails to import). The `cuda`
 marker is declared in `pyproject.toml`.
 
-## Suite (test functions per file at `7a99053`)
+## Suite (test functions per file at `5a0eaf0`)
 
 | File | Tests | Covers |
 |------|------:|--------|
@@ -19,12 +19,30 @@ marker is declared in `pyproject.toml`.
 | `test_io.py` | 15 | `load_sparse`, `load_dense`, `sparse_to_dense` |
 | `test_export.py` | 14 | `load_axon_export`, meta validation, fixtures |
 | `test_render.py` | 11 | `render_raster` (incl. zero-amp events stay visible) |
-| `test_bloom.py` | 13 | `bloom_raster` CPU path |
+| `test_bloom.py` | 16 | `bloom_raster` CPU path, plus CPU/CUDA parity (skipped without GPU) |
 | `test_cuda.py` | 1 | CUDA bloom path (skipped without GPU) |
-| `test_caption.py` | 13 | `provenance_caption` and sidecars |
+| `test_caption.py` | 13 | `provenance_caption` and sidecars (the symlink case skips on Windows when symlink creation lacks privilege, WinError 1314) |
 | `test_hero.py` | 21 | Rate vs Poisson hero + triptych |
 | `test_direction_ring.py` | 13 | `render_direction_ring` |
 | `test_gallery.py` | 10 | `render_encoder_gallery` (some parametrized) |
+
+## CPU/CUDA bloom parity ([#57](https://github.com/rmems/spike-viz/pull/57), `b1c1521`)
+
+Four `@pytest.mark.cuda` tests in `test_bloom.py` (nine cases once the six
+parameter sets are expanded) compare the CUDA bloom path with the CPU path on a
+shared deterministic `[24, 12]` grid and on the golden `rate/tiny_synthetic`
+fixture:
+
+- the tone-mapped heat frame before the colormap lookup, across six parameter
+  sets, with `torch.testing.assert_close` at `atol=1e-4`, `rtol=1e-3` (float32
+  convolution sums in a different order on cuDNN/cuBLAS than on CPU, so exact
+  equality isn't expected);
+- the final uint8 image, reporting the max absolute difference on failure;
+- an empty grid, which must be exactly all-zero and identical on both devices;
+- the sparse fixture, which must match.
+
+The PR reports a measured heat max abs diff of 1.192e-07 and uint8 diff of 0 on
+an RTX 5080 (torch 2.14.1+cu130). CI is CPU-only, so these skip there.
 
 ## GitHub Actions (`.github/workflows/ci.yml`)
 
@@ -42,4 +60,4 @@ Matrix: Python **3.10** and **3.12**, CPU-only torch. Steps:
 
 ---
 
-*Refreshed 2026-10-19 by Wiki Keeper (Grok Bot) from code at `main` @ [`7a99053`](https://github.com/rmems/spike-viz/commit/7a990535d5a46a29a690c4350af09e2e674d2dd9) (package `0.1.0a0`).*
+*Refreshed 2026-10-21 by Wiki Keeper (Grok Bot) from code at `main` @ [`5a0eaf0`](https://github.com/rmems/spike-viz/commit/5a0eaf0fe3d773c35575551200f2a750f2a7fefb) (package `0.1.0a0`).*

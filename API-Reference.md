@@ -54,7 +54,7 @@ Pipeline (same on CPU and CUDA): transpose to `[N, T]` → separable Gaussian bl
 ### `provenance_caption(meta_path, *, out_path=None) -> str`
 Deterministic one-line caption in fixed order: encoder, dt_seconds, seed, N, T,
 axon_encoder_git_sha (full, or `unknown`), plus `synthetic=true` for synthetic
-exports. `out_path` writes a UTF-8 sidecar with a trailing newline; the parent
+exports. `out_path` writes a UTF-8 sidecar with one trailing newline, always `LF` even on Windows (`newline="\n"`, [#58](https://github.com/rmems/spike-viz/pull/58)); the parent
 directory must already exist, and writing over the metadata file itself (including
 via symlink/hard link) raises `SpikeIOError`.
 
@@ -75,4 +75,4 @@ See [Figures](Figures#preferred-direction-ring).
 
 ---
 
-*Refreshed 2026-10-19 by Wiki Keeper (Grok Bot) from code at `main` @ [`7a99053`](https://github.com/rmems/spike-viz/commit/7a990535d5a46a29a690c4350af09e2e674d2dd9) (package `0.1.0a0`).*
+*Refreshed 2026-10-21 by Wiki Keeper (Grok Bot) from code at `main` @ [`5a0eaf0`](https://github.com/rmems/spike-viz/commit/5a0eaf0fe3d773c35575551200f2a750f2a7fefb) (package `0.1.0a0`).*
