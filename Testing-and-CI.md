@@ -9,7 +9,12 @@ pytest -q -rs      # what CI runs (shows skip reasons)
 
 `tests/conftest.py` skips every test marked `@pytest.mark.cuda` when
 `torch.cuda.is_available()` is false (or torch fails to import). The `cuda`
-marker is declared in `pyproject.toml`.
+marker is declared in `pyproject.toml`, as is the `rust` marker ([#56](https://github.com/rmems/spike-viz/pull/56)) for tests that need the Rust toolchain; those skip when `cargo` is unavailable.
+
+```bash
+cargo test --workspace               # Rust core (CPU only)
+pytest tests/test_rust_parity.py -q  # Rust/Python semantic parity gate
+```
 
 ## Suite (test functions per file at `5a0eaf0`)
 
@@ -25,6 +30,9 @@ marker is declared in `pyproject.toml`.
 | `test_hero.py` | 21 | Rate vs Poisson hero + triptych |
 | `test_direction_ring.py` | 13 | `render_direction_ring` |
 | `test_gallery.py` | 10 | `render_encoder_gallery` (some parametrized) |
+| `test_rust_parity.py` | 2 | Rust CLI vs Python on four rate fixtures (parametrized) and the silent gain-0 export ([#56](https://github.com/rmems/spike-viz/pull/56); marker `rust`) |
+
+Rust tests in `rust/spike-viz-core/tests/` ([#56](https://github.com/rmems/spike-viz/pull/56)): `export_contract.rs` 33, `load_sparse.rs` 25, `render_raster.rs` 20, `cli.rs` 12, `semantic_report.rs` 7, plus 15 unit tests in `src/` and the `lib.rs` doctest. See [Rust-Core](Rust-Core#parity-gates).
 
 ## CPU/CUDA bloom parity ([#57](https://github.com/rmems/spike-viz/pull/57), `b1c1521`)
 
@@ -53,6 +61,8 @@ Matrix: Python **3.10** and **3.12**, CPU-only torch. Steps:
 3. Golden fixture load: `load_axon_export('fixtures/axon-encoder/rate/tiny_synthetic')`.
 4. `pytest -q -rs`.
 
+A separate `rust` job ([#56](https://github.com/rmems/spike-viz/pull/56)) runs on `ubuntu-latest` with `dtolnay/rust-toolchain@stable` and `Swatinem/rust-cache@v2`, then `cargo test --workspace` (CPU only).
+
 ## Repo hygiene
 
 - `AGENTS.md` (agent rules), `CLAUDE.md` (agent command table and architecture map, added in [#52](https://github.com/rmems/spike-viz/pull/52)) and `REVIEW.md` (local gate before merge).
@@ -60,4 +70,4 @@ Matrix: Python **3.10** and **3.12**, CPU-only torch. Steps:
 
 ---
 
-*Refreshed 2026-10-21 by Wiki Keeper (Grok Bot) from code at `main` @ [`5a0eaf0`](https://github.com/rmems/spike-viz/commit/5a0eaf0fe3d773c35575551200f2a750f2a7fefb) (package `0.1.0a0`).*
+*Refreshed 2026-10-25 by Wiki Keeper (Grok Bot) from code at `main` @ [`4bebbdf`](https://github.com/rmems/spike-viz/commit/4bebbdf) (package `0.1.0a0`).*

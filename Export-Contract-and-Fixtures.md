@@ -49,12 +49,16 @@ physical timebase owned by the encoder.
 4. `scripts/generate_gain_fixtures.sh` + `scripts/axon_gain_export.patch`
    regenerate the three rate gain cases.
 5. `scripts/make_tiny_synthetic_fixture.py` builds the synthetic smoke case.
+6. `scripts/make_tiny_fractional_amp_fixture.py` builds `rate/tiny_fractional_amp` ([#56](https://github.com/rmems/spike-viz/pull/56)).
+
+The contract is language-neutral: the Python reference and the Rust core ([Rust-Core](Rust-Core)) both load it, and the parity gate renders the same rate fixtures through both.
 
 ## Checked-in fixtures (at `7a99053`)
 
 | Case | Events | `amp` values | Notes |
 |------|-------:|---------------|-------|
 | `rate/tiny_synthetic` | 7 | 0.5, 1.0 | `synthetic: true`, 8 steps × 4 neurons, no stimulus |
+| `rate/tiny_fractional_amp` | 4 | 0.1, 0.7, 0.0, 1.0 (float32) | `synthetic: true`, 4 steps × 2 neurons; added in [#56](https://github.com/rmems/spike-viz/pull/56) to lock the exact f64 widening of fractional amplitudes and the zero-amplitude substitution in the Rust/Python parity report |
 | `rate/shared_sine_v1` | 127 | 1.0 | axon-encoder 0.6.0 @ `908a347`, 64 × 8, seed 1592590337 |
 | `poisson/shared_sine_v1` | 96 | 1.0 | same stimulus |
 | `latency/shared_sine_v1` | 512 | 1.0 | |

@@ -24,10 +24,15 @@ re-encodes stimuli and never invents spikes when a load fails.
 |------|----------------|
 | [Getting-Started](Getting-Started) | Install, verify, fixture → raster PNG |
 | [Architecture](Architecture) | Modules and the load → paint flow |
+| [Rust-Core](Rust-Core) | Rust-first core `rust/spike-viz-core`, `spike-viz render` CLI, parity gates (migration in progress) |
 | [API-Reference](API-Reference) | Every public function and class in `spike_viz` |
 | [Export-Contract-and-Fixtures](Export-Contract-and-Fixtures) | axon-encoder export layout, `meta.json`, checked-in fixtures |
 | [Figures](Figures) | Rate vs Poisson hero, seven-encoder gallery, gain triptych, direction ring, captions |
 | [Testing-and-CI](Testing-and-CI) | pytest suite, CUDA skip, GitHub Actions |
+
+## Rust-first core (migration in progress)
+
+[#56](https://github.com/rmems/spike-viz/pull/56) ([`4bebbdf`](https://github.com/rmems/spike-viz/commit/4bebbdf)) adds a Cargo workspace with `rust/spike-viz-core`, a CPU-only library and `spike-viz render` CLI that loads the same `meta.json` + `spikes.npz` contract and paints the same raster. The Python package stays the operational reference until the Rust, Python, and cross-language parity gates pass; the bridge stays export-first with no pyo3. See [Rust-Core](Rust-Core).
 
 ## Public API at a glance
 
@@ -50,7 +55,7 @@ from spike_viz import (
 | Layer | Owner | Role |
 |-------|-------|------|
 | Truth | axon-encoder (Rust) | Encode stimuli → spikes |
-| Paint | spike-viz (PyTorch, optional CUDA) | Load spike events/arrays → rasters / panels / PNG |
+| Paint | spike-viz (PyTorch, optional CUDA; Rust core migrating, CPU only) | Load spike events/arrays → rasters / panels / PNG |
 | Bridge | Export contract | Rust writes sparse events; spike-viz only loads and renders |
 
 Non-goals in v0: a second encoder in Python, pyo3 bindings, interactive live UI,
@@ -58,4 +63,4 @@ video export, PyPI release automation, porting CUDA.jl kernels.
 
 ---
 
-*Refreshed 2026-10-21 by Wiki Keeper (Grok Bot) from code at `main` @ [`5a0eaf0`](https://github.com/rmems/spike-viz/commit/5a0eaf0fe3d773c35575551200f2a750f2a7fefb) (package `0.1.0a0`).*
+*Refreshed 2026-10-25 by Wiki Keeper (Grok Bot) from code at `main` @ [`4bebbdf`](https://github.com/rmems/spike-viz/commit/4bebbdf) (package `0.1.0a0`).*

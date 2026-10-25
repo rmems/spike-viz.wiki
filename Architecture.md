@@ -1,6 +1,6 @@
 # Architecture
 
-spike-viz is a small, flat package under `src/spike_viz/`. Every figure starts
+spike-viz is a small, flat package under `src/spike_viz/`. Since [#56](https://github.com/rmems/spike-viz/pull/56) a Rust-first core in `rust/spike-viz-core` ports the load and raster path (see [Rust-Core](Rust-Core)); the Python package below remains the operational reference until the parity gates pass. Every figure starts
 from files on disk written by axon-encoder; nothing in this package encodes a
 stimulus.
 
@@ -66,8 +66,8 @@ flowchart LR
   gallery, triptych and ring draw visible captions and also embed them as PNG text
   (`Description` for hero/gallery/triptych, `provenance` for the ring).
 - **CPU always works.** Only `bloom_raster` has a CUDA path; requesting CUDA on a
-  machine without a GPU warns and uses CPU.
+  machine without a GPU warns and uses CPU. The Rust core has no CUDA path at all.
 
 ---
 
-*Refreshed 2026-10-19 by Wiki Keeper (Grok Bot) from code at `main` @ [`7a99053`](https://github.com/rmems/spike-viz/commit/7a990535d5a46a29a690c4350af09e2e674d2dd9) (package `0.1.0a0`).*
+*Refreshed 2026-10-25 by Wiki Keeper (Grok Bot) from code at `main` @ [`4bebbdf`](https://github.com/rmems/spike-viz/commit/4bebbdf) (package `0.1.0a0`).*

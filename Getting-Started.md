@@ -19,6 +19,19 @@ python -c "import spike_viz; print(spike_viz.__version__)"   # 0.1.0a0
 pytest -q
 ```
 
+## Rust core (optional)
+
+With a Rust toolchain, from the repo root:
+
+```bash
+cargo test
+mkdir -p out
+cargo run --bin spike-viz -- render fixtures/axon-encoder/rate/shared_sine_v1 \
+    --out out/rate.png --scale 8 --report out/rate.json
+```
+
+See [Rust-Core](Rust-Core).
+
 ## Fixture → raster PNG
 
 From the repository root (mirrors the README quickstart):
