@@ -1,6 +1,8 @@
-![spike-viz banner](images/banner.jpg)
-
 # spike-viz wiki
+
+![A vibrant raster of sparse spike dots unfolds into a smooth smoothed-rate panel on a clean presentation sheet](assets/wiki-cover.png)
+
+*Wiki cover illustration by Codex (OpenAI).*
 
 [![DeepWiki](https://deepwiki.com/badge.svg)](https://app.devin.ai/org/your-organization-d33af45a/wiki/rmems/spike-viz?branch=main)
 
