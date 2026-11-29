@@ -80,4 +80,8 @@ The contract is language-neutral: the Python reference and the Rust core ([Rust-
 
 ---
 
-*Refreshed 2026-10-19 by Wiki Keeper (Grok Bot) from code at `main` @ [`7a99053`](https://github.com/rmems/spike-viz/commit/7a990535d5a46a29a690c4350af09e2e674d2dd9) (package `0.1.0a0`).*
+## Versioned experiment bundles
+
+The Rust core implements experiment bundle schema 1.0. `bundle.json` carries the format/version, provenance, and channel index. A bundle contains only channels listed by its manifest, and readers check required capabilities before decoding. Use the adapter interface when writing a new producer, and test its result against the versioned interchange contract.
+
+[docs/experiment-bundle.md](https://github.com/rmems/spike-viz/blob/39f75a8988e89fe2913fef9550ea0931c3bea659/docs/experiment-bundle.md) | [rust/spike-viz-core/src/bundle/adapter.rs](https://github.com/rmems/spike-viz/blob/39f75a8988e89fe2913fef9550ea0931c3bea659/rust/spike-viz-core/src/bundle/adapter.rs) | [rust/spike-viz-core/tests/experiment_bundle.rs](https://github.com/rmems/spike-viz/blob/39f75a8988e89fe2913fef9550ea0931c3bea659/rust/spike-viz-core/tests/experiment_bundle.rs)

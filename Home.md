@@ -63,4 +63,10 @@ video export, PyPI release automation, porting CUDA.jl kernels.
 
 ---
 
-*Refreshed 2026-10-25 by Wiki Keeper (Grok Bot) from code at `main` @ [`4bebbdf`](https://github.com/rmems/spike-viz/commit/4bebbdf) (package `0.1.0a0`).*
+## Latest documentation refresh
+
+- [Versioned experiment bundles](Export-Contract-and-Fixtures#versioned-experiment-bundles)
+- [Devin DeepWiki](https://app.devin.ai/org/your-organization-d33af45a/wiki/rmems/spike-viz?branch=main)
+- [Repository revision reviewed](https://github.com/rmems/spike-viz/tree/39f75a8988e89fe2913fef9550ea0931c3bea659)
+
+*Wiki updates by Codex (OpenAI).*
